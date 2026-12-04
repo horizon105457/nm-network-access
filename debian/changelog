@@ -1,3 +1,9 @@
+nm-network-access (0.1.1) unstable; urgency=medium
+
+  * Use the same public development passphrase for both default networks.
+
+ -- horizon105457 <horizon105457@users.noreply.github.com>  Fri, 04 Dec 2026 20:00:00 +0800
+
 nm-network-access (0.1.0) unstable; urgency=medium
 
   * Initial component release.

@@ -8,8 +8,8 @@ enable local hotspot recovery. Inspect service activity with journalctl.
 Use `sudo nm-network-access reset` to leave the recovery AP.
 
 The shipped development configuration joins a user-created Robot-Dev hotspot
-(passphrase robot-hotspot-dev). After five minutes without usable client Wi-Fi,
-the recovery service can open Robot-Recovery (passphrase robot-recovery-dev,
+(passphrase 12345678). After five minutes without usable client Wi-Fi,
+the recovery service can open Robot-Recovery (passphrase 12345678,
 address 192.168.72.1/24). These credentials are public. Services use the
 system NetworkManager D-Bus API and require a managed AP-capable Wi-Fi device.
 

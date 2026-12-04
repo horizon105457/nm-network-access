@@ -2,7 +2,7 @@ ap:
   enabled: true
   name: fallback-ap
   ssid: Robot-Recovery
-  auth: {mode: wpa-psk, psk: robot-recovery-dev}
+  auth: {mode: wpa-psk, psk: "12345678"}
   ipv4: {method: shared, address: 192.168.72.1/24}
   fallback_after_seconds: 300
 connections:
@@ -10,7 +10,7 @@ connections:
     enabled: true
     type: wifi
     ssid: Robot-Dev
-    auth: {mode: wpa-psk, psk: robot-hotspot-dev}
+    auth: {mode: wpa-psk, psk: "12345678"}
     autoconnect: true
     autoconnect_priority: -10
     overwrite: false
