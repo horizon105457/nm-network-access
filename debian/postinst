@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -z "${2:-}" ] && [ -z "${DPKG_ROOT:-}" ] && ! systemd-detect-virt --chroot >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+    if LC_ALL=C nmcli -t -f RUNNING general status 2>/dev/null | grep -qx running; then
+        nm-network-access import || echo 'Network import incomplete. Inspect the errors and retry nm-network-access import.' >&2
+    else
+        echo 'NetworkManager unavailable. Run nm-network-access import when ready.' >&2
+    fi
+fi
+#DEBHELPER#

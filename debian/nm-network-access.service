@@ -1,0 +1,14 @@
+[Unit]
+Description=NetworkManager fallback access point
+Wants=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+ExecStart=/usr/sbin/nm-network-access watch
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

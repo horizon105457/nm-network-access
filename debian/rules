@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -Dm755 network_access.py debian/nm-network-access/usr/sbin/nm-network-access
+	install -Dm644 defaults.yaml debian/nm-network-access/usr/lib/nm-network-access/defaults.yaml
+
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start
+
+override_dh_auto_test:
+	/usr/bin/python3 -m unittest discover -s tests

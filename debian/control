@@ -1,0 +1,14 @@
+Source: nm-network-access
+Section: net
+Priority: optional
+Maintainer: horizon105457 <horizon105457@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3, python3-dbus, python3-yaml
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: nm-network-access
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-dbus, python3-yaml, network-manager, systemd, dnsmasq-base, wpasupplicant
+Description: Developer network profile import and fallback access point
+ Imports named Wi-Fi and Ethernet profiles and optionally opens a local
+ recovery hotspot when the selected Wi-Fi interface loses connectivity.
