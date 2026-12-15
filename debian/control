@@ -1,0 +1,15 @@
+Source: nm-network-access
+Section: net
+Priority: optional
+Maintainer: horizon105457 <horizon105457@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), python3, python3-dbus, python3-yaml, python3-gi
+Standards-Version: 4.6.2
+Homepage: https://github.com/horizon105457/nm-network-access
+Rules-Requires-Root: no
+
+Package: nm-network-access
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-dbus, python3-yaml, python3-gi, network-manager, systemd, dnsmasq-base, wpasupplicant, nftables | iptables
+Description: NetworkManager site profiles and fallback access point
+ Apply named Ethernet and Wi-Fi profiles on each boot and offer a
+ temporary maintenance hotspot after repeated disconnected checks.

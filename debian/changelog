@@ -1,0 +1,7 @@
+nm-network-access (0.2.0) unstable; urgency=medium
+
+  * Synchronize site profiles on installation and each boot.
+  * Offer a temporary maintenance AP after consecutive offline checks.
+  * Support operator reset and device-local credentials.
+
+ -- horizon105457 <horizon105457@users.noreply.github.com>  Wed, 16 Dec 2026 09:00:00 +0800

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+debian/.debhelper/
+debian/nm-network-access/
+debian/files
+debian/*.substvars
+debian/debhelper-build-stamp
+
+# Site overrides, generated state and local packages
+/conf.d/
+/local/
+90-site.yaml
+recovery.yaml
+*.nmconnection
+*.deb
+*.buildinfo
+*.changes

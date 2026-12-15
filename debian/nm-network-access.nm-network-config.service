@@ -1,0 +1,15 @@
+[Unit]
+Description=Synchronize NetworkManager site connections
+Wants=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+StateDirectory=nm-network-access
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/sbin/nm-network-access import
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+# debhelper starts the oneshot and watcher on live installs and enables
+# both for boot in images without a running service manager.
+#DEBHELPER#

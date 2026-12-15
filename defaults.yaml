@@ -1,0 +1,11 @@
+# No site profiles or shared credentials. The device supplies the AP identity.
+connections: {}
+fallback:
+  enabled: true
+  interval: 30
+  threshold: 10
+ap:
+  enabled: true
+  ipv4:
+    method: shared
+    address: 10.42.0.1/24
