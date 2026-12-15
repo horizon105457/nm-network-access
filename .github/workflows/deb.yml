@@ -1,0 +1,101 @@
+name: Debian package
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the release version
+        run: |
+          version=$(dpkg-parsechangelog -S Version)
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version from debian/changelog"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential debhelper python3-dbus python3-gi python3-yaml
+
+      - name: Build the architecture-independent package
+        run: |
+          dpkg-buildpackage -us -uc -b
+          mkdir dist
+          cp "../nm-network-access_${VERSION}_all.deb" dist/
+          cd dist
+          sha256sum *.deb > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deb
+          path: dist/
+          if-no-files-found: error
+
+  verify:
+    needs: build
+    name: Verify on ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deb
+          path: dist
+      - name: Check the package and run its offline tests
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(dpkg --print-architecture)" = "$EXPECTED_ARCH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-dbus python3-gi python3-yaml
+          bash .github/check-deb.sh
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deb
+          path: dist
+      - name: Publish the verified package
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          deb="nm-network-access_${GITHUB_REF_NAME#v}_all.deb"
+          gh release create "$GITHUB_REF_NAME" "$deb" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "nm-network-access $GITHUB_REF_NAME" \
+            --notes "One architecture-independent Debian package for amd64 and arm64. Verified on both Ubuntu 24.04 runners. Download both assets and run \`sha256sum --check SHA256SUMS\` before installing with \`sudo apt install ./$deb\`."

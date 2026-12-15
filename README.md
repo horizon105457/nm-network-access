@@ -107,3 +107,26 @@ Run /usr/bin/python3 -B -m unittest discover -s tests -v. Tests use synthetic
 data without connecting to a live NetworkManager. The package uses the
 standard Debian source layout. Never include site settings in source or tests.
 Licensed under [MIT](LICENSE).
+
+## Releases
+
+Download the `_all.deb` and `SHA256SUMS` from
+[GitHub Releases](https://github.com/horizon105457/nm-network-access/releases).
+The same package supports amd64 and arm64. Run `sha256sum --check SHA256SUMS`
+in the download directory before installing it.
+
+[Debian package](.github/workflows/deb.yml) builds once and verifies the
+same artifact on native Ubuntu 24.04 amd64 and arm64 runners. Each runner
+checks the package metadata, both systemd hooks and the offline tests
+against the extracted program. No services are started.
+
+To publish, commit the new version in `debian/changelog` on main and push
+a matching tag such as `v0.2.0`. Both architecture checks must pass before
+the workflow creates the release. Main pushes and manual runs only build
+and verify.
+
+```sh
+version=$(dpkg-parsechangelog -S Version)
+git tag -a "v$version" -m "nm-network-access $version"
+git push origin "refs/tags/v$version"
+```
