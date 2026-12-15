@@ -28,9 +28,7 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential debhelper python3-dbus python3-gi python3-yaml
+        run: bash .github/install-deps.sh build-essential debhelper
 
       - name: Build the architecture-independent package
         run: |
@@ -72,8 +70,7 @@ jobs:
           EXPECTED_ARCH: ${{ matrix.arch }}
         run: |
           test "$(dpkg --print-architecture)" = "$EXPECTED_ARCH"
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-dbus python3-gi python3-yaml
+          bash .github/install-deps.sh dpkg-dev
           bash .github/check-deb.sh
 
   release:
